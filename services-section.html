@@ -1,0 +1,51 @@
+<!-- XLVII 47 services section. Paste where you want it on your home page, below your demo buttons.
+     EDIT: replace BOOKING_LINK_HERE with your Cal.com or Google Calendar booking link.
+     The Request a quote button opens the visitor's email app (no form or server needed). -->
+<style>
+  .xs { font-family: Inter, Arial, Helvetica, sans-serif; color: #14101c; max-width: 1040px; margin: 56px auto; padding: 0 20px; line-height: 1.55; }
+  .xs h2 { font-size: 30px; margin: 0 0 8px; letter-spacing: -0.3px; }
+  .xs h2::after { content: ""; display: block; width: 56px; height: 5px; background: #7d12ff; margin-top: 10px; }
+  .xs .lead { font-size: 18px; color: #3d3650; max-width: 720px; margin: 14px 0 28px; }
+  .xs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+  .xs-card { border: 1px solid #e3d6f7; border-top: 5px solid #7d12ff; border-radius: 8px; padding: 18px 20px; background: #fff; }
+  .xs-card h3 { margin: 0 0 6px; font-size: 18px; }
+  .xs-card p { margin: 0; font-size: 15px; color: #3d3650; }
+  .xs-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 28px 0; padding: 0; list-style: none; counter-reset: s; }
+  .xs-steps li { counter-increment: s; background: #f5eeff; border-radius: 8px; padding: 16px 18px; font-size: 15px; }
+  .xs-steps li::before { content: counter(s); display: inline-block; width: 28px; height: 28px; line-height: 28px; text-align: center; border-radius: 50%; background: #7d12ff; color: #fff; font-weight: 700; margin-bottom: 8px; }
+  .xs-steps strong { display: block; }
+  .xs-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+  .xs-btn { display: inline-block; padding: 14px 24px; border-radius: 8px; font-weight: 700; text-decoration: none; font-size: 16px; border: 2px solid #7d12ff; }
+  .xs-btn.primary { background: #7d12ff; color: #fff; }
+  .xs-btn.ghost { background: #fff; color: #7d12ff; }
+  .xs-note { font-size: 14px; color: #5b5468; margin-top: 14px; }
+  @media (prefers-color-scheme: dark) { .xs { color: #f1ecfa; } .xs .lead, .xs-card p, .xs-note { color: #cfc6e0; } .xs-card { background: #1c1626; border-color: #3a2c55; } .xs-steps li { background: #241a36; } .xs-btn.ghost { background: transparent; } }
+</style>
+
+<section class="xs" id="services">
+  <h2>What I build</h2>
+  <p class="lead">Interactive 3D and 2D tools for brands that sell products where size, colour and fit decide the sale. Fixed-scope quotes, two feedback rounds on every deliverable, and clear turnaround times.</p>
+
+  <div class="xs-grid">
+    <div class="xs-card"><h3>Product configurators</h3><p>Let customers pick sizes, colours and finishes and see the result instantly, in 2D or 3D, with live price and a quote or WhatsApp button.</p></div>
+    <div class="xs-card"><h3>3D and AR product pages</h3><p>Customers rotate a product and place it in their own room from the phone browser. No app download needed.</p></div>
+    <div class="xs-card"><h3>Interactive explainers</h3><p>Clickable 3D systems with hotspots and scenarios, such as a backup water kit, that can turn parts into quote items and dealer leads.</p></div>
+    <div class="xs-card"><h3>3D models and renders</h3><p>Web-ready models (GLB and USDZ), packshots, lifestyle images, turntables and install animations, from your photos, dimensions or CAD.</p></div>
+    <div class="xs-card"><h3>Drawings and diagrams</h3><p>Floor plans, workshop drawings, cut lists, schematics and exploded diagrams as PDF and DWG or DXF.</p></div>
+    <div class="xs-card"><h3>Websites and stores</h3><p>One-page sites, business sites, Shopify or WooCommerce stores, and 3D-enabled storefronts, plus ongoing care and growth plans.</p></div>
+  </div>
+
+  <ul class="xs-steps">
+    <li><strong>Brief</strong>Tell me what you sell and what you need.</li>
+    <li><strong>Quote</strong>A written, fixed-scope quote within 1 business day.</li>
+    <li><strong>Build</strong>Two feedback rounds are included on every deliverable.</li>
+    <li><strong>Launch</strong>Delivered or embedded on your site, with 30 days of free fixes.</li>
+  </ul>
+
+  <div class="xs-cta">
+    <a class="xs-btn primary" href="mailto:business@fortyseven.co.za?subject=Quote%20request&body=Hi%20Mukudzei%2C%0A%0AWhat%20we%20sell%3A%0AWhat%20we%20want%20to%20build%3A%0AOur%20website%3A%0A">Request a quote</a>
+    <a class="xs-btn ghost" href="BOOKING_LINK_HERE">Book a 15-minute call</a>
+    <a class="xs-btn ghost" href="https://wa.me/27718899780?text=Hi%20Mukudzei%2C%20I%20saw%20your%20demos%20and%20have%20a%20question">Chat on WhatsApp</a>
+  </div>
+  <p class="xs-note">Based in Fourways, Johannesburg, working with clients locally and worldwide. Demos above are independent concepts and are not affiliated with the brands they reference.</p>
+</section>
