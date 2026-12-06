@@ -6,9 +6,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description"
     content="Mukudzei Morton builds interactive 2D and 3D product configurators and web experiences that help businesses improve customer experience and online conversions.">
-  <meta name="theme-color" content="#101010">
+  <meta name="theme-color" content="#f6f4f1">
   <link rel="canonical" href="https://fortyseven.co.za/">
-  <link rel="icon" href="/favicon.png" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="/images/xlvii-mark.png" type="image/png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="XLVII">
   <meta property="og:title" content="Mukudzei Morton | Interactive 3D Web Experiences">
@@ -45,13 +48,13 @@
   </script>
   <style>
     :root {
-      --bg: #101010;
-      --ink: #f2f1ec;
-      --dim: #9a988f;
-      --glass: rgba(24, 24, 24, .72);
-      --line: rgba(255, 255, 255, .14);
-      --accent: #e6f58b;
-      color-scheme: dark;
+      --bg: #f6f4f1;
+      --ink: #0b0b0d;
+      --dim: #62626b;
+      --glass: rgba(255, 255, 255, .82);
+      --line: rgba(11, 11, 13, .14);
+      --accent: #7d12ff;
+      color-scheme: light;
     }
 
     * {
@@ -67,7 +70,7 @@
     body {
       background: var(--bg);
       color: var(--ink);
-      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-family: Montserrat, system-ui, sans-serif;
       overflow: hidden;
       -webkit-font-smoothing: antialiased;
     }
@@ -78,7 +81,7 @@
       position: fixed;
       inset: 0;
       pointer-events: none;
-      background-image: radial-gradient(rgba(255, 255, 255, .07) 1px, transparent 1px);
+      background-image: radial-gradient(rgba(11, 11, 13, .08) 1px, transparent 1px);
       background-size: 28px 28px;
     }
 
@@ -112,15 +115,36 @@
     }
 
     .title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
       font-size: clamp(15px, 2.2vw, 22px);
-      font-weight: 700;
-      letter-spacing: -.02em;
+      font-weight: 800;
+      letter-spacing: -.03em;
       line-height: 1.1;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      flex: none;
+      border-radius: 9px;
+      background: var(--accent);
+      display: grid;
+      overflow: hidden;
+    }
+
+    .brand-mark img {
+      width: 100%;
+      height: 100%;
+      mix-blend-mode: multiply;
     }
 
     .title span {
       color: var(--dim);
-      font-weight: 400;
+      font-size: .72em;
+      font-weight: 500;
+      letter-spacing: -.01em;
     }
 
     /* ---------- text panels (scrollable, fade out toward the panes) ---------- */
@@ -133,7 +157,7 @@
       line-height: 1.5;
       color: var(--dim);
       scrollbar-width: thin;
-      scrollbar-color: rgba(255, 255, 255, .25) transparent;
+      scrollbar-color: rgba(11, 11, 13, .25) transparent;
       -webkit-mask-image: linear-gradient(var(--fade, 217deg), #000 0%, #000 55%, transparent 100%);
       mask-image: linear-gradient(var(--fade, 217deg), #000 0%, #000 55%, transparent 100%);
     }
@@ -233,8 +257,8 @@
       gap: 8px;
       padding: 8px 12px;
       border-radius: 9px;
-      background: rgba(16, 16, 16, .82);
-      color: var(--ink);
+      background: rgba(11, 11, 13, .88);
+      color: #f6f4f1;
       font-size: 12px;
       opacity: 0;
       transform: translateY(6px);
@@ -257,7 +281,10 @@
 <body>
 
   <header class="bar">
-    <h1 class="title">Mukudzei Morton / <span>XLVII - forty seven demos.</span></h1>
+    <h1 class="title">
+      <span class="brand-mark"><img src="images/xlvii-mark.png" alt=""></span>
+      XLVII <span>/ forty seven demos</span>
+    </h1>
   </header>
 
   <!-- ✏️ TOP-RIGHT TEXT: scrolls, and fades out before it reaches the panes -->
@@ -299,7 +326,7 @@
       { title: "Good Knight Bedding 2D Configurator", url: "GoodKnightBedding_2D_Configurator/index.html", image: "images/GoodKnightBedding.jpg", color: "#d9d6ff" },
       { title: "Timbur 2D Configurator", url: "timbur_2D_configurator/index.html", image: "images/timbur.jpg", color: "#c8174a" },
       { title: "Draughting Services", url: "draughting.html", image: "images/DraughtingServices.jpg", color: "#f7c9d4" },
-      { title: "Municipal Backup Demo", url: "Municipal_Back_Up-20261130T233110Z-1-001/Municipal_Back_Up/web/index.html", image: "Municipal_Back_Up-20261130T233110Z-1-001/Municipal_Back_Up/web/assets/Marketing_Flier_1.png", color: "#f7c9d4" },
+      { title: "Municipal Backup Demo", url: "Municipal_Back_Up-20261130T233110Z-1-001/Municipal_Back_Up/web/index.html", image: "Municipal_Back_Up-20261130T233110Z-1-001/Municipal_Back_Up/web/assets/Marketing_Flier_1.webp", color: "#f7c9d4" },
     ];
 
     /* Motion settings (optional tweaks) */
