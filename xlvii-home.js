@@ -82,20 +82,15 @@
   `;
   document.body.appendChild(home);
 
-  const positionHomeButton = () => {
-    const ribbon = document.querySelector(".xlvii-ribbon");
-    const top = ribbon ? ribbon.getBoundingClientRect().bottom + 12 : maxSafeInset();
-    home.style.top = `${top}px`;
-  };
-
-  function maxSafeInset() {
-    return 12;
-  }
-
-  positionHomeButton();
-  addEventListener("resize", positionHomeButton);
   const ribbon = document.querySelector(".xlvii-ribbon");
-  if (ribbon && "ResizeObserver" in window) {
-    new ResizeObserver(positionHomeButton).observe(ribbon);
+  if (ribbon) {
+    home.style.position = "relative";
+    home.style.top = "auto";
+    home.style.right = "auto";
+    home.style.display = "flex";
+    home.style.justifyContent = "flex-end";
+    home.style.margin = "0 12px";
+    home.style.paddingTop = "12px";
+    ribbon.insertAdjacentElement("afterend", home);
   }
 })();

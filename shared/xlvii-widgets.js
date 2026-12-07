@@ -211,7 +211,6 @@
   document.querySelectorAll(".xlvii-ribbon").forEach(ribbon => {
     ribbon.setAttribute("role", "region");
     ribbon.setAttribute("aria-label", "XLVII portfolio demo");
-    if (ribbon.firstElementChild) ribbon.prepend(ribbon.firstElementChild);
     ribbon.innerHTML = `
       <div class="xlvii-ribbon-left">
         <button type="button" class="xlvii-ribbon-toggle" aria-expanded="false" style="all:unset;display:block;cursor:pointer;width:100%">
@@ -219,7 +218,6 @@
           <span class="xlvii-ribbon-line">${ribbon.dataset.line || ""}</span>
         </button>
         <p class="xlvii-small-print">Pricing is indicative and subject to confirmation once your scope is agreed. Excludes VAT, domain, hosting and third-party licences.</p>
-        <p class="xlvii-founding" data-xlvii-founding-line></p>
       </div>
       <div class="xlvii-ribbon-right">
         <span class="xlvii-ribbon-chip" data-xlvii-price="${ribbon.dataset.priceKey || ""}" title="Indicative pricing, subject to confirmation"></span>
@@ -227,10 +225,13 @@
       </div>
     `;
     const toggle = ribbon.querySelector(".xlvii-ribbon-toggle");
+    toggle.title = ribbon.dataset.line || "Expand demo details";
+    toggle.setAttribute("aria-label", `Demo result: ${ribbon.dataset.line || "Expand details"}`);
     toggle.addEventListener("click", () => {
       if (!matchMedia("(max-width: 480px)").matches) return;
       const expanded = ribbon.classList.toggle("is-expanded");
       toggle.setAttribute("aria-expanded", String(expanded));
+      toggle.setAttribute("aria-label", `${expanded ? "Collapse" : "Expand"} demo details: ${ribbon.dataset.line || ""}`);
     });
   });
 

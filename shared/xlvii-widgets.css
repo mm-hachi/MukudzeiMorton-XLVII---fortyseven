@@ -82,7 +82,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 10px 112px 10px 16px;
+  padding: 10px 16px;
   border-bottom: 3px solid #7d12ff;
   background: #111;
   color: #fff;
@@ -126,7 +126,15 @@
   white-space: nowrap;
   visibility: hidden;
 }
-.xlvii-ribbon a { color: #fff; font-size: 12px; text-underline-offset: 3px; }
+.xlvii-ribbon a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 12px;
+  text-underline-offset: 3px;
+}
 
 .xlvii-small-print {
   margin: 10px 0 0;
@@ -141,16 +149,45 @@
 
 @media (max-width: 480px) {
   .xlvii-float { min-height: 46px; padding: 8px 14px; font-size: 12px; }
-  .xlvii-ribbon { min-height: 54px; padding: 7px 92px 7px 10px; }
-  .xlvii-ribbon-line { max-width: calc(100vw - 112px); }
+  .xlvii-ribbon {
+    min-height: 54px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+  }
+  .xlvii-ribbon-left { min-width: 0; }
+  .xlvii-ribbon-label,
+  .xlvii-small-print { display: none; }
+  .xlvii-ribbon-line {
+    display: block;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 12px;
+  }
   .xlvii-ribbon-right { gap: 4px; }
-  .xlvii-ribbon-right a { max-width: 52px; text-align: center; }
-  .xlvii-ribbon-chip { max-width: 82px; padding: 7px 8px; font-size: 11px; }
+  .xlvii-ribbon-right a { min-width: 44px; padding: 0 2px; }
+  .xlvii-ribbon-chip {
+    max-width: 110px;
+    overflow: hidden;
+    padding: 7px 8px;
+    font-size: 10px;
+    text-overflow: ellipsis;
+  }
+  .xlvii-ribbon.is-expanded {
+    align-items: start;
+  }
+  .xlvii-ribbon.is-expanded .xlvii-ribbon-label,
+  .xlvii-ribbon.is-expanded .xlvii-small-print { display: block; }
   .xlvii-ribbon.is-expanded .xlvii-ribbon-line {
     overflow: visible;
     white-space: normal;
   }
-  .xlvii-ribbon.is-expanded { align-items: flex-start; }
+  body.xlvii-dekara .wa,
+  body.xlvii-good-knight .toast { bottom: 76px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -158,8 +195,14 @@
 }
 
 body.xlvii-timbur .purchase-bar { bottom: 64px; }
+body.xlvii-dekara .wa { bottom: 76px; }
 body.xlvii-dekara #toast,
 body.xlvii-dekara #cmpbar { bottom: 76px; }
+body.xlvii-good-knight .toast {
+  right: max(12px, env(safe-area-inset-right));
+  bottom: 76px;
+  max-width: calc(100vw - 24px);
+}
 body.xlvii-home footer.bar {
   position: relative;
   z-index: 2000;
