@@ -1,30 +1,30 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description"
-    content="Mukudzei Morton builds interactive 2D and 3D product configurators and web experiences that help businesses improve customer experience and online conversions.">
+    content="XLVII forty seven builds interactive 2D and 3D product configurators and web experiences that help businesses improve customer experience and online conversions.">
   <meta name="theme-color" content="#f6f4f1">
   <link rel="canonical" href="https://fortyseven.co.za/">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;800&display=swap" rel="stylesheet">
+
+
+
   <link rel="icon" href="/images/xlvii-mark.png" type="image/png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="XLVII">
   <meta property="og:title" content="Mukudzei Morton | Interactive 3D Web Experiences">
   <meta property="og:description"
-    content="Interactive 2D and 3D product configurators and web experiences by Mukudzei Morton, based in Johannesburg, South Africa.">
+    content="Interactive 2D and 3D product configurators and web experiences by XLVII forty seven, based in Johannesburg, South Africa.">
   <meta property="og:url" content="https://fortyseven.co.za/">
   <meta property="og:image" content="https://fortyseven.co.za/images/DekaraDesigns.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Mukudzei Morton | Interactive 3D Web Experiences">
+  <meta name="twitter:title" content="XLVII forty seven | Interactive 3D Web Experiences">
   <meta name="twitter:description"
     content="Interactive 2D and 3D product configurators and web experiences by Mukudzei Morton, based in Johannesburg, South Africa.">
   <meta name="twitter:image" content="https://fortyseven.co.za/images/DekaraDesigns.jpg">
-  <title>Mukudzei Morton | Interactive 3D Web Experiences &amp; Product Configurators</title>
+  <title>XLVII forty seven | Interactive 3D Web Experiences &amp; Product Configurators</title>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -71,7 +71,8 @@
       background: var(--bg);
       color: var(--ink);
       font-family: Montserrat, system-ui, sans-serif;
-      overflow: hidden;
+      overflow-x: hidden;
+      overflow-y: auto;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -108,7 +109,12 @@
     }
 
     footer.bar {
-      bottom: max(16px, env(safe-area-inset-bottom));
+      position: relative;
+      z-index: 2000;
+      left: auto;
+      right: auto;
+      bottom: auto;
+      margin: 0 16px 5px;
       padding: 10px 20px;
       font-size: 12px;
       color: var(--dim);
@@ -204,8 +210,9 @@
 
     /* ---------- the stage ---------- */
     .stage {
-      position: fixed;
-      inset: 0;
+      position: relative;
+      width: 100%;
+      height: 100vh;
       perspective: 1800px;
       overflow: hidden;
     }
@@ -275,33 +282,363 @@
       outline: 3px solid var(--accent);
       outline-offset: 3px;
     }
+
+    .xlvii-home-content {
+      position: relative;
+      z-index: 1600;
+      margin: 0 16px 110px;
+      padding: 48px clamp(18px, 5vw, 72px);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(246, 244, 241, .96);
+    }
+
+    .xlvii-home-content h2 {
+      margin-bottom: 20px;
+      font-size: clamp(26px, 4vw, 44px);
+    }
+
+    .xlvii-demo-cards,
+    .xlvii-pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .xlvii-pricing-grid {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
+    .xlvii-demo-card,
+    .xlvii-price-card {
+      display: flex;
+      min-height: 220px;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+    }
+
+    .xlvii-demo-card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+    }
+
+    .xlvii-card-body {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      gap: 10px;
+      padding: 14px;
+    }
+
+    .xlvii-card-body p {
+      flex: 1;
+      color: var(--dim);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .xlvii-card-body a {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      color: var(--ink);
+      font-weight: 800;
+    }
+
+    .xlvii-price-card {
+      min-height: 250px;
+      padding: 18px;
+    }
+
+    .xlvii-price-card h3 {
+      min-height: 48px;
+      font-size: 15px;
+    }
+
+    .xlvii-price-card .xlvii-price-chip {
+      margin: 10px 0 14px;
+      align-self: flex-start;
+    }
+
+    .xlvii-price-card p {
+      color: var(--dim);
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    .xlvii-pricing-foot {
+      margin-top: 18px;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .xlvii-pricing-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      margin-top: 16px;
+    }
+
+    .xlvii-pricing-bottom .xlvii-small-print {
+      max-width: 520px;
+      margin: 0;
+    }
+
+    .xlvii-more-demos {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .xlvii-more-demos a {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 14px;
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 800;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .xlvii-more-demos a:hover,
+    .xlvii-more-demos a:focus-visible {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .xlvii-hero-status {
+      margin-bottom: 8px;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .xlvii-hero-cta {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      margin-top: 12px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: #7d12ff;
+      color: #fff;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    @media (max-width: 980px) {
+      .xlvii-demo-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .xlvii-pricing-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .xlvii-pricing-bottom {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .xlvii-more-demos {
+        justify-content: flex-start;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .xlvii-home-content {
+        margin: 0 8px 96px;
+        padding: 28px 14px;
+      }
+
+      .xlvii-demo-cards,
+      .xlvii-pricing-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .xlvii-demo-card img {
+        height: 180px;
+      }
+
+      .xlvii-more-demos a {
+        flex: 1 1 140px;
+      }
+    }
   </style>
+  <link rel="stylesheet" href="/shared/xlvii-widgets.css">
+  <script src="/shared/xlvii-config.js" defer></script>
+  <script src="/shared/xlvii-widgets.js" defer></script>
 </head>
 
-<body>
+<body><noscript><a class="xlvii-float xlvii-noscript-fallback"
+      href="mailto:business@fortyseven.co.za?subject=Consultation%20request">Book a consultation</a>
+    <style>
+      .xlvii-price {
+        visibility: visible !important
+      }
+
+      .xlvii-price[data-xlvii-price="W10"]:before {
+        content: "From R5,500"
+      }
+
+      .xlvii-price[data-xlvii-price="PKG4"]:before {
+        content: "R12,500"
+      }
+
+      .xlvii-price[data-xlvii-price="PKG5"]:before {
+        content: "R16,900"
+      }
+
+      .xlvii-price[data-xlvii-price="PKG6"]:before {
+        content: "R14,500"
+      }
+
+      .xlvii-price[data-xlvii-price="W11"]:before {
+        content: "From R11,000"
+      }
+
+      .xlvii-price[data-xlvii-price="W4"]:before {
+        content: "From R12,000"
+      }
+
+      .xlvii-price[data-xlvii-price="S5"]:before {
+        content: "Request a quote"
+      }
+    </style>
+  </noscript>
 
   <header class="bar">
     <h1 class="title">
       <span class="brand-mark"><img src="images/xlvii-mark.png" alt=""></span>
-      XLVII <span>/ forty seven demos</span>
+      XLVII forty seven | Let customers see your products and services in a complete way, remove the friction for online
+      conversions.
     </h1>
   </header>
 
-  <!-- ✏️ TOP-RIGHT TEXT: scrolls, and fades out before it reaches the panes -->
+  <!-- âœï¸ TOP-RIGHT TEXT: scrolls, and fades out before it reaches the panes -->
   <section class="copy" id="about" tabindex="0" aria-label="About">
-    <p>I build interactive web tools and experiences, to improve website conversions and customer experience. Using 3D,
-      I build 2D and 3D customizers, helping businesses to offer and track interactions, properly measuring what leads
-      to a purchase online. </p>
+    <p>Interactive 2D and 3D configurators for Shopify, WooCommerce and custom sites, that also show you which options
+      lead to a sale.</p>
+    <p class="xlvii-hero-status">Now booking January starts.</p>
+    <a class="xlvii-hero-cta" href="#" data-xlvii-book aria-label="Book a consultation">Book a consultation</a>
   </section>
 
-  <!-- ✏️ BOTTOM-LEFT TEXT: same behaviour. Email goes last so it sits closest to the corner. -->
+  <!-- âœï¸ BOTTOM-LEFT TEXT: same behaviour. Email goes last so it sits closest to the corner. -->
   <section class="copy" id="contact" tabindex="0" aria-label="Contact">
-    <p>Based in Fourways, Johannesburg.</p>
-    <p>Open to work with everyone, everywhere.</p>
+    <p>Based in Fourways, Johannesburg. Open to work with everyone, everywhere.</p>
     <p><a href="mailto:business@fortyseven.co.za">business@fortyseven.co.za</a></p>
   </section>
 
   <main class="stage" id="stage" aria-label="Demo showcase"></main>
+
+  <section class="xlvii-home-content" id="demos" aria-labelledby="demos-heading">
+    <h2 id="demos-heading">Interactive demos</h2>
+    <div class="xlvii-demo-cards">
+      <article class="xlvii-demo-card">
+        <img src="images/DekaraDesigns.jpg" alt="Dekara Designs 3D storefront" loading="lazy">
+        <div class="xlvii-card-body">
+          <h3>Dekara Designs</h3>
+          <p>Rotate the product in 3D, place it in your room with AR, and see an estimated price instantly.</p>
+          <span class="xlvii-price-chip" style="visibility:visible" title="Request a quote">Request a quote</span>
+          <a href="Dekara-Designs/index.html" aria-label="Open Dekara Designs 3D storefront demo">Open demo</a>
+        </div>
+      </article>
+      <article class="xlvii-demo-card">
+        <img src="images/GoodKnightBedding.jpg" alt="Good Knight Bedding configurator" loading="lazy">
+        <div class="xlvii-card-body">
+          <h3>Good Knight Bedding</h3>
+          <p>Choose size and colour and the price appears instantly, so customers decide faster.</p>
+          <span class="xlvii-price-chip" data-xlvii-price="PKG4"
+            title="Indicative pricing, subject to confirmation"></span>
+          <a href="GoodKnightBedding_2D_Configurator/index.html" aria-label="Open Good Knight Bedding configurator">Open
+            demo</a>
+        </div>
+      </article>
+      <article class="xlvii-demo-card">
+        <img src="images/timbur.jpg" alt="Timbur 2D configurator" loading="lazy">
+        <div class="xlvii-card-body">
+          <h3>Timbur</h3>
+          <p>16 finish combinations on one product page, so customers see their exact choice before they buy.</p>
+          <span class="xlvii-price-chip" data-xlvii-price="W11"
+            title="Indicative pricing, subject to confirmation"></span>
+          <a href="timbur_2D_configurator/index.html" aria-label="Open Timbur 2D configurator">Open demo</a>
+        </div>
+      </article>
+      <article class="xlvii-demo-card">
+        <img src="Municipal_Back_Up-20261130T233110Z-1-001/Municipal_Back_Up/web/assets/Marketing_Flier_1.webp"
+          alt="Municipal Backup 3D explainer" loading="lazy">
+        <div class="xlvii-card-body">
+          <h3>Municipal Backup</h3>
+          <p>Cut the mains and watch the pump take over: a product explained in 30 seconds.</p>
+          <span class="xlvii-price-chip" data-xlvii-price="W4"
+            title="Indicative pricing, subject to confirmation"></span>
+          <a href="Municipal_Back_Up-20261130T233110Z-1-001/Municipal_Back_Up/web/index.html"
+            aria-label="Open Municipal Backup 3D explainer">Open demo</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="xlvii-home-content" id="pricing" aria-labelledby="pricing-heading">
+    <h2 id="pricing-heading">Pricing</h2>
+    <div class="xlvii-pricing-grid">
+      <article class="xlvii-price-card">
+        <h3>2D Configurator Starter</h3>
+        <span class="xlvii-price-chip" data-xlvii-price="W10"
+          title="Indicative pricing, subject to confirmation"></span>
+        <p>1 product, up to 2 option groups, up to 12 variants.</p>
+      </article>
+      <article class="xlvii-price-card">
+        <h3>2D Configurator Launch</h3>
+        <span class="xlvii-price-chip" data-xlvii-price="PKG4"
+          title="Indicative pricing, subject to confirmation"></span>
+        <p>Up to 4 option groups, up to 50 variants, live price logic, Shopify/WooCommerce embed, analytics setup, 30
+          days support.</p>
+      </article>
+      <article class="xlvii-price-card">
+        <h3>Explainer + Quote</h3>
+        <span class="xlvii-price-chip" data-xlvii-price="PKG6"
+          title="Indicative pricing, subject to confirmation"></span>
+        <p>Interactive 3D explainer with hotspots, a scenario toggle, an add-to-quote layer, and analytics setup.</p>
+      </article>
+      <article class="xlvii-price-card">
+        <h3>3D Configurator Launch</h3>
+        <span class="xlvii-price-chip" data-xlvii-price="PKG5"
+          title="Indicative pricing, subject to confirmation"></span>
+        <p>1 product with up to 4 option groups, live price, AR, one 3D model, store embed, analytics, 30 days support.
+        </p>
+      </article>
+      <article class="xlvii-price-card">
+        <h3>3D Storefront</h3>
+        <span class="xlvii-price-chip" style="visibility:visible" title="Request a quote">Request a quote</span>
+        <p>Product pages with 3D and AR, basket, wishlist, compare and finish selector.</p>
+      </article>
+    </div>
+    <p class="xlvii-pricing-foot">Every project: a fixed-price quote once scope is agreed, with 30 days of free fixes.
+    </p>
+    <p class="xlvii-founding" data-xlvii-founding-line></p>
+    <p>Not sure which one? <a href="#" data-xlvii-book>Book a consultation</a> and I'll recommend one.</p>
+    <div class="xlvii-pricing-bottom">
+      <p class="xlvii-small-print">Pricing is indicative and subject to confirmation once your scope is agreed. Excludes
+        VAT, domain, hosting and third-party licences.</p>
+      <nav class="xlvii-more-demos" aria-label="More portfolio demos">
+        <a href="Dekara Designs_ 3D showroom benefits.html">3D Showroom Benefits</a>
+        <a href="draughting.html">Draughting services</a>
+        <a href="services-section.html">Services</a>
+      </nav>
+    </div>
+  </section>
 
   <footer class="bar">
     <span>&copy; <span id="yr"></span> Mukudzei Morton / XLVII - forty seven demos. All rights reserved.</span>
@@ -309,7 +646,7 @@
 
   <script>
     /* =====================================================================
-       ✏️ YOUR DEMOS LIVE HERE. One line = one pane.
+       âœï¸ YOUR DEMOS LIVE HERE. One line = one pane.
        -  title: shown on hover (and on the placeholder pane)
        -  url:   where the pane links to. Either:
                   "demos/my-demo/index.html"                       (same repo)
@@ -381,7 +718,7 @@
         let t = ((i / N) * SPAN + offset) % SPAN;
         if (t < 0) t += SPAN;
         t -= 0.25;
-        // diagonal path: bottom-right → top-left
+        // diagonal path: bottom-right â†’ top-left
         const x = W * (0.82 - 0.78 * t) - w / 2;
         const y = H * (1.0 - 0.95 * t) - h / 2;
         el.style.transform =

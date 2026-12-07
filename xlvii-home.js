@@ -1,9 +1,4 @@
 (() => {
-  const fontLink = document.createElement("link");
-  fontLink.rel = "stylesheet";
-  fontLink.href = "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Montserrat:wght@400;500;600;800&display=swap";
-  document.head.appendChild(fontLink);
-
   const home = document.createElement("xlvii-home");
   const shadow = home.attachShadow({ mode: "open" });
   shadow.innerHTML = `
@@ -86,4 +81,21 @@
     </a>
   `;
   document.body.appendChild(home);
+
+  const positionHomeButton = () => {
+    const ribbon = document.querySelector(".xlvii-ribbon");
+    const top = ribbon ? ribbon.getBoundingClientRect().bottom + 12 : maxSafeInset();
+    home.style.top = `${top}px`;
+  };
+
+  function maxSafeInset() {
+    return 12;
+  }
+
+  positionHomeButton();
+  addEventListener("resize", positionHomeButton);
+  const ribbon = document.querySelector(".xlvii-ribbon");
+  if (ribbon && "ResizeObserver" in window) {
+    new ResizeObserver(positionHomeButton).observe(ribbon);
+  }
 })();

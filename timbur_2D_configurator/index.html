@@ -440,111 +440,6 @@
     }
     .disclaimer p { margin: 0; }
 
-    .admin-panel {
-      max-width: var(--page-width);
-      margin: 24px auto 36px;
-      border: 1px solid var(--line);
-      background: #fff;
-    }
-    .admin-panel > summary {
-      padding: 15px 18px;
-      font-weight: 650;
-      cursor: pointer;
-    }
-    .admin-content {
-      display: grid;
-      gap: 20px;
-      padding: 0 18px 20px;
-      border-top: 1px solid var(--line);
-    }
-    .admin-description {
-      max-width: 760px;
-      margin: 15px 0 0;
-      color: #536270;
-      font-size: 14px;
-      line-height: 1.5;
-    }
-    .admin-current {
-      display: grid;
-      gap: 5px;
-      padding: 13px;
-      background: #f5f6f6;
-      font-size: 14px;
-    }
-    .admin-current strong { font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }
-    .admin-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
-    }
-    .admin-field { display: grid; gap: 6px; min-width: 0; }
-    .admin-field label { font-size: 13px; font-weight: 650; }
-    .admin-field select {
-      width: 100%;
-      min-width: 0;
-      height: 40px;
-      padding: 0 9px;
-      border: 1px solid #cfcfcf;
-      border-radius: 0;
-      color: var(--ink);
-      background: white;
-    }
-    .admin-path {
-      overflow-wrap: anywhere;
-      padding: 10px 12px;
-      border: 1px solid var(--line);
-      background: #fafafa;
-      font-family: Consolas, "Courier New", monospace;
-      font-size: 13px;
-    }
-    .admin-actions { display: flex; flex-wrap: wrap; gap: 9px; }
-    .admin-button {
-      min-height: 40px;
-      padding: 0 14px;
-      border: 1px solid #202020;
-      color: white;
-      background: #202020;
-      cursor: pointer;
-    }
-    .admin-button.secondary { color: #202020; background: white; }
-    .admin-button:disabled { opacity: .48; cursor: not-allowed; }
-    .admin-button:not(:disabled):hover { background: #454545; color: white; }
-    .admin-status {
-      min-height: 20px;
-      margin: 0;
-      color: #435b69;
-      font-size: 13px;
-      line-height: 1.45;
-      overflow-wrap: anywhere;
-    }
-    .coverage-heading { margin: 0; font-size: 15px; }
-    .coverage-count { margin: 5px 0 0; color: #536270; font-size: 13px; }
-    .coverage-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 7px;
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-    .coverage-item {
-      display: grid;
-      gap: 4px;
-      min-width: 0;
-      padding: 9px;
-      border: 1px solid var(--line);
-      background: white;
-      text-align: left;
-      cursor: pointer;
-    }
-    .coverage-item:hover, .coverage-item.is-target { border-color: var(--blue); }
-    .coverage-item:focus-visible, .admin-button:focus-visible, .admin-field select:focus-visible {
-      outline: 2px solid var(--blue);
-      outline-offset: 2px;
-    }
-    .coverage-variant { font-size: 12px; line-height: 1.35; }
-    .coverage-state { color: #687986; font-size: 11px; }
-
     @media (max-width: 900px) {
       body { padding: 0 22px; }
       .primary-nav { gap: 18px; }
@@ -610,8 +505,6 @@
       .quantity { grid-column: 2; grid-row: 1; }
       .add-to-cart { grid-column: 3; grid-row: 1; font-size: 13px; }
       .disclaimer { margin: 8px auto 12px; font-size: 12px; }
-      .admin-grid { grid-template-columns: 1fr; }
-      .coverage-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
     @media (max-width: 370px) {
@@ -629,8 +522,15 @@
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
     }
   </style>
-<script src="/xlvii-home.js" defer></script></head>
-<body>
+<script src="/xlvii-home.js" defer></script>  <link rel="stylesheet" href="/shared/xlvii-widgets.css">
+  <script src="/shared/xlvii-config.js" defer></script>
+  <script src="/shared/xlvii-widgets.js" defer></script>
+</head>
+<body><noscript><a class="xlvii-float xlvii-noscript-fallback" href="mailto:business@fortyseven.co.za?subject=Consultation%20request">Book a consultation</a><style>.xlvii-price{visibility:visible!important}.xlvii-price[data-xlvii-price="W10"]:before{content:"From R5,500"}.xlvii-price[data-xlvii-price="PKG4"]:before{content:"R12,500"}.xlvii-price[data-xlvii-price="PKG5"]:before{content:"R16,900"}.xlvii-price[data-xlvii-price="PKG6"]:before{content:"R14,500"}.xlvii-price[data-xlvii-price="W11"]:before{content:"From R11,000"}.xlvii-price[data-xlvii-price="W4"]:before{content:"From R12,000"}.xlvii-price[data-xlvii-price="S5"]:before{content:"Request a quote"}</style></noscript>
+  <div class="xlvii-ribbon"
+       data-line="16 finish combinations on one product page, so customers see their exact choice before they buy."
+       data-price-key="W11"
+       data-price-label="2D Configurator Standard"></div>
   <div class="notice">CONCEPT MOCKUP · NOT LIVE</div>
 
   <header class="site-header">
@@ -744,54 +644,9 @@
 
   <footer class="disclaimer">
     <p>Illustrative layout based on the current Timbur product page. Not the live site and not yet built. Prices as shown on the site when this was prepared.</p>
+        <p>Independent concept demo by XLVII. Timbur and its products belong to their owners; not affiliated.</p>
     <span aria-hidden="true">6</span>
   </footer>
-
-  <details class="admin-panel" id="admin-panel">
-    <summary>Admin · Product image manager</summary>
-    <div class="admin-content">
-      <p class="admin-description">Choose a finish combination, then pick an image from anywhere on your device. Uploads are saved in this browser, like Dekara gallery images, and stay available after you close the tab. Pick another image to replace it, or remove your custom image to restore the default.</p>
-      <div class="admin-current" aria-live="polite">
-        <strong>Current customer configuration</strong>
-        <span id="admin-current-variant">Satin White / French Oak / Brass</span>
-      </div>
-      <h2 class="coverage-heading">Image coverage</h2>
-      <p class="coverage-count" id="coverage-count">0 custom images · 16 variants</p>
-      <ul class="coverage-grid" id="coverage-grid" aria-label="All product image variants"></ul>
-      <div class="admin-grid" aria-label="Image variant to manage">
-        <div class="admin-field">
-          <label for="admin-cabinet">Cabinet colour</label>
-          <select id="admin-cabinet">
-            <option value="satin-white">Satin White</option>
-            <option value="light-grey">Light Grey</option>
-            <option value="charcoal">Charcoal</option>
-            <option value="black">Black</option>
-          </select>
-        </div>
-        <div class="admin-field">
-          <label for="admin-timber">Timber</label>
-          <select id="admin-timber">
-            <option value="french-oak">French Oak</option>
-            <option value="walnut">Walnut</option>
-          </select>
-        </div>
-        <div class="admin-field">
-          <label for="admin-handle">Handle colour</label>
-          <select id="admin-handle">
-            <option value="brass">Brass</option>
-            <option value="matte-black">Matte Black</option>
-          </select>
-        </div>
-      </div>
-      <div class="admin-path" id="admin-image-path">Default: assets/timbur-drakensburg-pedestal-foak-white-brass-v2-1200.webp</div>
-      <div class="admin-actions">
-        <button class="admin-button" id="add-variant-image" type="button">Choose image</button>
-        <button class="admin-button secondary" id="remove-variant-image" type="button" disabled>Remove custom image</button>
-        <input id="variant-image-file" type="file" accept="image/*" hidden>
-      </div>
-      <p class="admin-status" id="admin-status" role="status" aria-live="polite">Choose a variant, then choose an image.</p>
-    </div>
-  </details>
 
   <script>
     const options = {
@@ -849,14 +704,6 @@
     const summaryImage = document.querySelector("#summary-image");
     const feedback = document.querySelector("#cart-feedback");
     let feedbackTimer;
-    const customImageUrls = new Map();
-    const customImageNames = new Map();
-    const adminControls = {
-      cabinet: document.querySelector("#admin-cabinet"),
-      timber: document.querySelector("#admin-timber"),
-      handle: document.querySelector("#admin-handle")
-    };
-
     function formatPrice(amount) {
       const whole = Math.floor(amount).toLocaleString("en-US");
       const cents = String(Math.round((amount % 1) * 100)).padStart(2, "0");
@@ -869,136 +716,6 @@
 
     function variantKey(cabinet, timber, handle) {
       return `${cabinet}|${timber}|${handle}`;
-    }
-
-    function adminVariantKey() {
-      return variantKey(adminControls.cabinet.value, adminControls.timber.value, adminControls.handle.value);
-    }
-
-    let adminDatabasePromise;
-    function openAdminDatabase() {
-      if (!("indexedDB" in window)) {
-        return Promise.reject(new Error("This browser does not support saving uploaded images."));
-      }
-      if (!adminDatabasePromise) {
-        adminDatabasePromise = new Promise((resolve, reject) => {
-          const request = indexedDB.open("timbur-configurator-images", 1);
-          request.onupgradeneeded = () => request.result.createObjectStore("images");
-          request.onsuccess = () => resolve(request.result);
-          request.onerror = () => reject(request.error || new Error("Could not open image storage."));
-          request.onblocked = () => reject(new Error("Image storage is blocked by another open page."));
-        });
-      }
-      return adminDatabasePromise;
-    }
-
-    async function saveVariantImage(key, file) {
-      const database = await openAdminDatabase();
-      return new Promise((resolve, reject) => {
-        const transaction = database.transaction("images", "readwrite");
-        transaction.objectStore("images").put({ blob: file, name: file.name, type: file.type }, key);
-        transaction.oncomplete = () => resolve();
-        transaction.onerror = () => reject(transaction.error || new Error("Could not save this image."));
-        transaction.onabort = () => reject(transaction.error || new Error("Saving this image was cancelled."));
-      });
-    }
-
-    async function deleteVariantImage(key) {
-      const database = await openAdminDatabase();
-      return new Promise((resolve, reject) => {
-        const transaction = database.transaction("images", "readwrite");
-        transaction.objectStore("images").delete(key);
-        transaction.oncomplete = () => resolve();
-        transaction.onerror = () => reject(transaction.error || new Error("Could not remove this image."));
-        transaction.onabort = () => reject(transaction.error || new Error("Removing this image was cancelled."));
-      });
-    }
-
-    async function restoreVariantImages() {
-      const database = await openAdminDatabase();
-      await new Promise((resolve, reject) => {
-        const request = database.transaction("images", "readonly").objectStore("images").openCursor();
-        request.onsuccess = () => {
-          const cursor = request.result;
-          if (!cursor) {
-            resolve();
-            return;
-          }
-          const record = cursor.value;
-          if (record?.blob instanceof Blob && Object.hasOwn(imageMap, cursor.key)) {
-            customImageUrls.set(cursor.key, URL.createObjectURL(record.blob));
-            customImageNames.set(cursor.key, record.name || "Custom image");
-          }
-          cursor.continue();
-        };
-        request.onerror = () => reject(request.error || new Error("Could not load saved images."));
-      });
-    }
-
-    function renderCoverage() {
-      const grid = document.querySelector("#coverage-grid");
-      const fragment = document.createDocumentFragment();
-      for (const [cabinet, cabinetInfo] of Object.entries(options.cabinet)) {
-        for (const [timber, timberInfo] of Object.entries(options.timber)) {
-          for (const [handle, handleInfo] of Object.entries(options.handle)) {
-            const key = variantKey(cabinet, timber, handle);
-            const button = document.createElement("button");
-            button.className = "coverage-item";
-            button.type = "button";
-            button.dataset.variantKey = key;
-            button.setAttribute("aria-pressed", "false");
-            button.innerHTML = `<span class="coverage-variant">${cabinetInfo.label} / ${timberInfo.label} / ${handleInfo.label}</span><span class="coverage-state"></span>`;
-            button.addEventListener("click", () => {
-              adminControls.cabinet.value = cabinet;
-              adminControls.timber.value = timber;
-              adminControls.handle.value = handle;
-              updateAdminPanel();
-            });
-            fragment.append(button);
-          }
-        }
-      }
-      grid.replaceChildren(fragment);
-      updateAdminPanel();
-    }
-
-    function updateAdminCurrent() {
-      document.querySelector("#admin-current-variant").textContent =
-        `${options.cabinet[state.cabinet].label} / ${options.timber[state.timber].label} / ${options.handle[state.handle].label}`;
-    }
-
-    function updateAdminPanel() {
-      const key = adminVariantKey();
-      const isCustom = customImageUrls.has(key);
-      document.querySelector("#admin-image-path").textContent = isCustom
-        ? `Custom image: ${customImageNames.get(key)}`
-        : `Default: ${imageMap[key]}`;
-      document.querySelector("#coverage-count").textContent =
-        `${customImageUrls.size} custom images · ${Object.keys(imageMap).length} variants`;
-      for (const button of document.querySelectorAll(".coverage-item")) {
-        const isTarget = button.dataset.variantKey === key;
-        const hasImage = customImageUrls.has(button.dataset.variantKey);
-        button.classList.toggle("is-target", isTarget);
-        button.setAttribute("aria-pressed", String(isTarget));
-        button.querySelector(".coverage-state").textContent = hasImage ? "Custom image" : "Default image";
-      }
-      document.querySelector("#remove-variant-image").disabled = !isCustom;
-    }
-
-    function setAdminStatus(message) {
-      document.querySelector("#admin-status").textContent = message;
-    }
-
-    async function restoreAdminImages() {
-      try {
-        await restoreVariantImages();
-        updateAdminPanel();
-        updateImage();
-        setAdminStatus("Saved images are ready. Choose a variant to replace or remove its custom image.");
-      } catch (error) {
-        updateAdminPanel();
-        setAdminStatus(`Could not load saved images: ${error.message}`);
-      }
     }
 
     function svgPreview() {
@@ -1043,7 +760,7 @@
 
     function updateImage() {
       const key = `${state.cabinet}|${state.timber}|${state.handle}`;
-      const assetPath = customImageUrls.get(key) || imageMap[key];
+      const assetPath = imageMap[key];
       const fallback = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svgPreview())}`;
       for (const image of [productImage, summaryImage]) {
         image.dataset.assetPath = assetPath;
@@ -1068,21 +785,18 @@
       document.querySelector("#variant-summary").textContent =
         `${options.cabinet[state.cabinet].label} / ${options.timber[state.timber].label} / ${options.handle[state.handle].label} - ${priceText}`;
       document.querySelector("#quantity").textContent = state.quantity;
-      updateAdminCurrent();
     }
 
     document.querySelectorAll(".swatch").forEach(swatch => {
       swatch.addEventListener("click", () => {
         const { option, value } = swatch.dataset;
         state[option] = value;
-        adminControls[option].value = value;
         document.querySelectorAll(`[data-option="${option}"]`).forEach(button => {
           const selected = button === swatch;
           button.classList.toggle("is-selected", selected);
           button.setAttribute("aria-pressed", String(selected));
         });
         updateSummary();
-        updateAdminPanel();
         updateImage();
       });
     });
@@ -1128,76 +842,10 @@
       searchPanel.querySelector("input").focus();
     });
 
-    for (const select of Object.values(adminControls)) {
-      select.addEventListener("change", updateAdminPanel);
-    }
-
-    const addVariantImageButton = document.querySelector("#add-variant-image");
-    const removeVariantImageButton = document.querySelector("#remove-variant-image");
-    const variantImageInput = document.querySelector("#variant-image-file");
-    let pendingImageKey = null;
-
-    addVariantImageButton.addEventListener("click", () => {
-      pendingImageKey = adminVariantKey();
-      variantImageInput.value = "";
-      variantImageInput.click();
-    });
-
-    variantImageInput.addEventListener("change", async () => {
-      const file = variantImageInput.files[0];
-      if (!file || !pendingImageKey) return;
-
-      const key = pendingImageKey;
-      pendingImageKey = null;
-      if (!file.type.startsWith("image/") && !/\.(?:jpe?g|png|gif|webp|avif|bmp|svg|tiff?)$/i.test(file.name)) {
-        setAdminStatus("Choose an image file.");
-        return;
-      }
-
-      addVariantImageButton.disabled = true;
-      setAdminStatus(`Saving ${file.name}…`);
-      try {
-        await saveVariantImage(key, file);
-        const previousUrl = customImageUrls.get(key);
-        if (previousUrl) URL.revokeObjectURL(previousUrl);
-        customImageUrls.set(key, URL.createObjectURL(file));
-        customImageNames.set(key, file.name);
-        updateAdminPanel();
-        if (key === variantKey(state.cabinet, state.timber, state.handle)) updateImage();
-        setAdminStatus(`Saved "${file.name}" for this variant.`);
-      } catch (error) {
-        setAdminStatus(`Could not save "${file.name}": ${error.message}`);
-      } finally {
-        updateAdminPanel();
-        variantImageInput.value = "";
-      }
-    });
-
-    removeVariantImageButton.addEventListener("click", async () => {
-      const key = adminVariantKey();
-      const imageUrl = customImageUrls.get(key);
-      if (!imageUrl) return;
-      removeVariantImageButton.disabled = true;
-      setAdminStatus("Removing custom image…");
-      try {
-        await deleteVariantImage(key);
-        URL.revokeObjectURL(imageUrl);
-        customImageUrls.delete(key);
-        customImageNames.delete(key);
-        updateAdminPanel();
-        if (key === variantKey(state.cabinet, state.timber, state.handle)) updateImage();
-        setAdminStatus("Custom image removed. The default product image has been restored.");
-      } catch (error) {
-        setAdminStatus(`Could not remove custom image: ${error.message}`);
-        updateAdminPanel();
-      }
-    });
-
-    renderCoverage();
-    updateAdminCurrent();
     updateSummary();
     updateImage();
-    restoreAdminImages();
   </script>
 </body>
 </html>
+
+
