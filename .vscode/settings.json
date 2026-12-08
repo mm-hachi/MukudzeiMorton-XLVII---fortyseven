@@ -1,0 +1,8 @@
+{
+  "liveServer.settings.ignoreFiles": [
+    "**/dekara_designs/data/site.json",
+    "**/dekara_designs/models/**",
+    "**/dekara_designs/swatches/**",
+    "**/dekara_designs/media/**"
+  ]
+}

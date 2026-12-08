@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://fortyseven.co.za/Dekara-Designs/sitemap.xml
+Sitemap: https://fortyseven.co.za/dekara_designs/sitemap.xml

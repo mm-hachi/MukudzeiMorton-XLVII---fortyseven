@@ -57,13 +57,13 @@ const studioHtml=()=>{const c=Store.studioCfg(),N={seat:'Seat',corner:'Corner',c
  <details><summary>Starter sizes offered</summary>${[1,2,3,4].map(n=>chk('presets.'+n,n+'-seater',c.presets[n])).join('')}</details>
  <details><summary>Fabrics offered in Studio</summary><div class="ar"><b>Studio fabrics</b>${FABRIC_LIST.map(f=>chk2('data-stfab',f.id,f.name,stm.fabrics?stm.fabrics.includes(f.id):(f.type!=='Wood'&&f.type!=='Metal'))).join('')}</div></details>
  <details><summary>Finishes offered in Studio</summary>${fts.map(ft=>`<div class="ar"><b>${esc(ft.name)} finishes</b>${MATERIAL_LIST.map(f=>chk2(`data-stfin="${ft.id}|${f.id}"`,f.id,f.name,stm.finishes?.[ft.id]?stm.finishes[ft.id].includes(f.id):(f.type==='Wood'||f.type==='Metal'))).join('')}</div>`).join('')}</details>`};
-let initialRepoStatus=sessionStorage.getItem('repo-pub-status')||'Ready. Click the button and choose the project folder containing package.json.';
+let initialRepoStatus=sessionStorage.getItem('repo-pub-status')||'Ready. Choose the portfolio repository root or the dekara_designs project folder.';
 if(sessionStorage.getItem('repo-pub-running')==='1'){
  initialRepoStatus='Previous preparation was interrupted by a page reload. Check git status and data/site.json before retrying; some files may already have been copied.';
  sessionStorage.setItem('repo-pub-status',initialRepoStatus);sessionStorage.removeItem('repo-pub-running');
 }
 const initialRepoProgress=JSON.parse(sessionStorage.getItem('repo-pub-progress')||'null');
-const pubHtml=()=>`<h4>Publish to repo</h4><p class="note">Choose your local project folder to merge admin settings into data/site.json and copy uploaded files into place. Then review, commit and push the staged worktree from your terminal.</p><div class="acts"><button type="button" data-act="expprod">Prepare changes for GitHub</button></div><p class="note" id="repo-pub-status" role="status" aria-live="polite">${esc(initialRepoStatus)}</p><progress id="repo-pub-progress" max="${initialRepoProgress?.max||1}" value="${initialRepoProgress?.value||0}" ${initialRepoProgress?.hidden===false?'':'hidden'} style="width:100%"></progress>`;
+const pubHtml=()=>`<h4>Publish to repo</h4><p class="note">Choose the portfolio repository root or the dekara_designs project folder. If you choose the repository root, changes are written inside dekara_designs. If this page is running from a local preview, disable its auto-reload before preparing; copying each file can otherwise reload the page and interrupt the process. Review, commit and push the updated files from your terminal.</p><div class="acts"><button type="button" data-act="expprod">Prepare changes for GitHub</button></div><p class="note" id="repo-pub-status" role="status" aria-live="polite">${esc(initialRepoStatus)}</p><progress id="repo-pub-progress" max="${initialRepoProgress?.max||1}" value="${initialRepoProgress?.value||0}" ${initialRepoProgress?.hidden===false?'':'hidden'} style="width:100%"></progress>`;
 const chk2=(attr,val,label,on)=>`<label style="display:flex;gap:.5rem;align-items:center;text-transform:none;letter-spacing:0;font-size:.9rem;margin:.3rem 0"><input type="checkbox" ${attr} value="${esc(val)}" ${on?'checked':''} style="width:auto">${esc(label)}</label>`;
 const finishAssignments=(attr,selected)=>`<div class="ar"><b>Assign to finish types</b>${Store.finishTypes().map(ft=>chk2(attr,ft.id,ft.name,selected.includes(ft.id))).join('')}</div>`;
 const defaultMaterial=(pid,ftid,materials,defaults)=>`<label>Default ${esc(ftid==='fabric'?'fabric':`${Store.finishTypes().find(ft=>ft.id===ftid)?.name||'finish'} finish`)}<select data-pdefault="${esc(pid)}|${esc(ftid)}">${materials.map(m=>`<option value="${esc(m[2])}"${(defaults?.[ftid]||materials[0]?.[2])===m[2]?' selected':''}>${esc(m[0])}</option>`).join('')}</select></label>`;
@@ -109,9 +109,29 @@ const repoPath=(slot,file)=>{
 };
 const writeRepoFile=async(root,path,data)=>{
  const parts=path.split('/');if(parts.some(part=>!part||part==='.'||part==='..'))throw new Error(`Unsafe repository path: ${path}`);
- let dir=root;for(const part of parts.slice(0,-1))dir=await dir.getDirectoryHandle(part,{create:true});
- const handle=await dir.getFileHandle(parts[parts.length-1],{create:true}),writer=await handle.createWritable();
- try{await writer.write(data);await writer.close()}catch(error){await writer.abort();throw error}
+ for(let attempt=0;attempt<3;attempt++){
+  let writer;
+  try{
+   let dir=root;for(const part of parts.slice(0,-1))dir=await dir.getDirectoryHandle(part,{create:true});
+   const handle=await dir.getFileHandle(parts[parts.length-1],{create:true});writer=await handle.createWritable();
+   await writer.write(data);await writer.close();return;
+  }catch(error){
+   if(writer)try{await writer.abort()}catch(abortError){if(abortError.name!=='InvalidStateError')console.warn(`Could not abort the write for ${path}.`,abortError)}
+   if(error.name!=='InvalidStateError'||attempt===2)throw new Error(`Could not write ${path}: ${error.message}`);
+   console.warn(`Retrying ${path} after its filesystem state changed (attempt ${attempt+1} of 2).`,error);
+   await new Promise(resolve=>setTimeout(resolve,100*(attempt+1)));
+  }
+ }
+};
+const findProjectRoot=async(root)=>{
+ try{await root.getFileHandle('package.json');return root}
+ catch(error){if(error.name!=='NotFoundError')throw error}
+ let project;
+ try{project=await root.getDirectoryHandle('dekara_designs')}
+ catch(error){if(error.name!=='NotFoundError')throw error;throw new Error('Select the portfolio repository root containing dekara_designs, or select the dekara_designs folder itself.')}
+ try{await project.getFileHandle('package.json')}
+ catch(error){if(error.name!=='NotFoundError')throw error;throw new Error('The selected folder does not contain package.json, and its dekara_designs folder is not a project.')}
+ return project;
 };
 const showRepoStatus=async(message,done,total)=>{
  const status=document.getElementById('repo-pub-status'),progress=document.getElementById('repo-pub-progress');
@@ -122,11 +142,11 @@ const showRepoStatus=async(message,done,total)=>{
  await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
 };
 const editableColls=()=>{if(!Array.isArray(Store.cfg.collections))Store.cfg.collections=(Store.DATA.collections||[]).map(c=>({...c,pieces:(c.pieces||[]).map(piece=>({...piece}))}));return Store.cfg.collections};
-async function prepareRepoChanges(root){
- await showRepoStatus(`Folder selected: ${root.name}. Checking for package.json, data/site.json and existing settings…`);
- await root.getFileHandle('package.json');
+async function prepareRepoChanges(selectedRoot){
+ const root=await findProjectRoot(selectedRoot);
+ await showRepoStatus(`Using project folder: ${root.name}. Checking for data/site.json and existing settings…`);
  const dataDir=await root.getDirectoryHandle('data'),siteHandle=await dataDir.getFileHandle('site.json');
- let site;try{site=JSON.parse(await (await siteHandle.getFile()).text())}catch(error){throw new Error(`Could not read data/site.json as valid JSON: ${error.message}`)}
+ let siteText,site;try{siteText=await (await siteHandle.getFile()).text();site=JSON.parse(siteText)}catch(error){throw new Error(`Could not read data/site.json as valid JSON: ${error.message}`)}
  if(!site||typeof site!=='object'||Array.isArray(site))throw new Error('data/site.json must contain a JSON object.');
  for(const key of ['config','files','models'])if(site[key]!==undefined&&(!site[key]||typeof site[key]!=='object'||Array.isArray(site[key])))throw new Error(`data/site.json field "${key}" must be a JSON object.`);
  const clean={...Store.cfg};delete clean._removed;delete clean._publishedAt;
@@ -177,10 +197,12 @@ async function prepareRepoChanges(root){
   await writeRepoFile(root,item.path,item.blob);done++;
  }
  const output={...site,config,files,models,version:Date.now()};
+ const currentSiteHandle=await (await root.getDirectoryHandle('data')).getFileHandle('site.json');
+ if(await (await currentSiteHandle.getFile()).text()!==siteText)throw new Error('data/site.json changed during preparation. Stop other edits or publish attempts and retry.');
  await showRepoStatus(`Writing ${done+1} of ${total}: data/site.json`,done,total);
  await writeRepoFile(root,'data/site.json',JSON.stringify(output,null,1));
  done++;
- await showRepoStatus(`Complete. Updated data/site.json and copied ${paths.size} uploaded file${paths.size===1?'':'s'}. Review the project folder, then commit and push from your terminal.`,done,total);
+ await showRepoStatus(`Complete. Updated data/site.json and copied ${paths.size} uploaded file${paths.size===1?'':'s'}. Refresh the local preview when ready, then review, commit and push from your terminal.`,done,total);
  sessionStorage.removeItem('repo-pub-running');
  return true;
 }
@@ -396,7 +418,7 @@ function openPanel(){
   if(a==='expprod'){e.preventDefault();e.stopPropagation();const status=document.getElementById('repo-pub-status'),progress=document.getElementById('repo-pub-progress');
    if(typeof window.showDirectoryPicker!=='function'){await showRepoStatus('This browser cannot write to a selected folder. Use current Chrome or Edge, or export the changes another way.');return}
    let folderPromise;try{folderPromise=window.showDirectoryPicker({mode:'readwrite'})}catch(error){await showRepoStatus(`Could not open the folder picker: ${error.message}`);console.error(error);return}
-   b.disabled=true;progress.hidden=true;sessionStorage.setItem('repo-pub-running','1');sessionStorage.removeItem('repo-pub-progress');status.textContent='Folder picker opened. Select the Studio project folder containing package.json.';sessionStorage.setItem('repo-pub-status',status.textContent);
+   b.disabled=true;progress.hidden=true;sessionStorage.setItem('repo-pub-running','1');sessionStorage.removeItem('repo-pub-progress');status.textContent='Folder picker opened. Select the portfolio repository root or the dekara_designs project folder.';sessionStorage.setItem('repo-pub-status',status.textContent);
    try{const root=await folderPromise;savePendingMapping();await prepareRepoChanges(root)}
    catch(error){const message=error.name==='AbortError'?'Folder selection cancelled. No files were written.':`Could not prepare repository changes: ${error.message}`;await showRepoStatus(message);sessionStorage.removeItem('repo-pub-running');console.error(error)}
    finally{b.disabled=false}return}

@@ -69,10 +69,10 @@
   if (location.pathname === "/" || location.pathname.endsWith("/index.html") && location.pathname.split("/").length === 2) {
     document.body.classList.add("xlvii-home");
   }
-  if (location.pathname.includes("/timbur_2D_configurator/")) document.body.classList.add("xlvii-timbur");
-  if (location.pathname.includes("/GoodKnightBedding_2D_Configurator/")) document.body.classList.add("xlvii-good-knight");
-  if (location.pathname.includes("/Dekara-Designs/")) document.body.classList.add("xlvii-dekara");
-  if (location.pathname.includes("/Municipal_Back_Up-")) document.body.classList.add("xlvii-municipal");
+  if (location.pathname.includes("/timbur/")) document.body.classList.add("xlvii-timbur");
+  if (location.pathname.includes("/goodknightbedding/")) document.body.classList.add("xlvii-good-knight");
+  if (location.pathname.includes("/dekara_designs/")) document.body.classList.add("xlvii-dekara");
+  if (location.pathname.includes("/municipal_backup/")) document.body.classList.add("xlvii-municipal");
 
   currencyPromise.then(currency => {
     document.querySelectorAll("[data-xlvii-price]").forEach(element => {

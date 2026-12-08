@@ -114,8 +114,9 @@ Add references to them under `"documents"` in `data/site.json`.
    - Set piece limits, canvas bounds, snapping, and module prices.
    - Choose which fabrics and finishes are offered in the Custom Studio.
 5. **Publish to GitHub**:
-   - Enter your GitHub username, repo name, branch (`main`), and a fine-grained token with "Contents: Read and write".
-   - Commits updated configurations directly to `data/site.json` without transferring large 3D models.
+   - In the admin panel, choose either the portfolio repository root or the `dekara_designs` project folder.
+   - If you choose the repository root, the publisher detects `dekara_designs` and writes the settings and uploaded files there. Review, commit, and push the changes from your terminal.
+   - The portfolio workspace's Live Server settings ignore Dekara's published data and asset paths so preparation is not interrupted by reloads. Refresh the local preview after preparation completes.
 
 ---
 

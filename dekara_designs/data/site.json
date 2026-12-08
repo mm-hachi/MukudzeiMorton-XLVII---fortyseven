@@ -85,6 +85,9 @@
      48
     ],
     "dimsLocked": true
+   },
+   "x-office-two-zihe": {
+    "dimsLocked": true
    }
   },
   "collections": [
@@ -217,22 +220,6 @@
     "model": "models/x-boucle-chanel-couch-d71j.glb"
    },
    {
-    "id": "x-cloud-l-shape-kic4",
-    "name": "Cloud L-Shape",
-    "cat": "Sofas",
-    "sub": "Sofas",
-    "tag": "",
-    "price": 16800,
-    "mat": "",
-    "desc": "",
-    "dims": [
-     100,
-     56,
-     25
-    ],
-    "model": "models/x-cloud-l-shape-kic4.glb"
-   },
-   {
     "id": "x-macre-nopy",
     "name": "Macre",
     "cat": "Sofas",
@@ -265,22 +252,6 @@
     "model": "models/x-mulo-occassional-chair-tuln.glb"
    },
    {
-    "id": "x-vonia-3-seater-0n8h",
-    "name": "Vonia 3 Seater",
-    "cat": "Sofas",
-    "sub": "Sofas",
-    "tag": "",
-    "price": 10800,
-    "mat": "",
-    "desc": "",
-    "dims": [
-     100,
-     98,
-     32
-    ],
-    "model": "models/x-vonia-3-seater-0n8h.glb"
-   },
-   {
     "id": "x-office-one-kxcy",
     "name": "Office One",
     "cat": "Chairs",
@@ -295,22 +266,6 @@
      100
     ],
     "model": "models/x-office-one-kxcy.glb"
-   },
-   {
-    "id": "x-tuft-supreme-oeqb",
-    "name": "Tuft Supreme",
-    "cat": "Sofas",
-    "sub": "Sofas",
-    "tag": "",
-    "price": 18100,
-    "mat": "",
-    "desc": "",
-    "dims": [
-     100,
-     64,
-     26
-    ],
-    "model": "models/x-tuft-supreme-oeqb.glb"
    },
    {
     "id": "x-classic-dining-r8ev",
@@ -1395,6 +1350,15 @@
      "ox": 0,
      "oy": 0,
      "locked": true
+    },
+    "finish:fabric:f-off-white-ivory-jixp": {
+     "sx": 15,
+     "sy": 15,
+     "rot": 0,
+     "ox": 0,
+     "oy": 0,
+     "normalStrength": 1,
+     "locked": true
     }
    },
    "x-cloud-l-shape-kic4": {
@@ -1731,6 +1695,15 @@
      "ox": 0,
      "oy": 0,
      "locked": true
+    },
+    "finish:fabric:f-olive-8j3w": {
+     "sx": 10,
+     "sy": 10,
+     "rot": 0,
+     "ox": 0,
+     "oy": 0,
+     "normalStrength": 1,
+     "locked": true
     }
    },
    "x-marble-one-erfd": {
@@ -1782,6 +1755,15 @@
      "rot": 0,
      "ox": 0.13,
      "oy": 0.06,
+     "locked": true
+    },
+    "finish:fabric:f-purple-suede-56n5": {
+     "sx": 8,
+     "sy": 8,
+     "rot": 0,
+     "ox": 0,
+     "oy": 0,
+     "normalStrength": 1,
      "locked": true
     }
    },
@@ -2190,8 +2172,8 @@
    },
    "x-asante-couch-c11i": {
     "frame": "walnut",
-    "fabric": "oyster",
-    "pillows": "sage"
+    "fabric": "f-taupe-v-brv4",
+    "pillows": "f-light-brown-suede-3jb6"
    },
    "x-ina-chair-1ycj": {
     "frame": "walnut",
@@ -2200,18 +2182,18 @@
    },
    "x-boucle-chanel-couch-d71j": {
     "frame": "walnut",
-    "fabric": "blush",
-    "pillows": "f-velvet-chocolate-n2op"
+    "fabric": "f-off-white-ivory-jixp",
+    "pillows": "f-light-brown-suede-3jb6"
    },
    "x-cloud-l-shape-kic4": {
     "frame": "walnut",
-    "fabric": "oyster",
+    "fabric": "f-navy-suede-41x9",
     "pillows": "oyster"
    },
    "x-macre-nopy": {
     "frame": "walnut",
-    "fabric": "terracotta",
-    "pillows": "terracotta"
+    "fabric": "f-orange-suede-4opl",
+    "pillows": "f-orange-suede-4opl"
    },
    "x-mulo-occassional-chair-tuln": {
     "frame": "walnut",
@@ -2225,7 +2207,7 @@
    },
    "x-office-one-kxcy": {
     "frame": "ebony",
-    "fabric": "oyster",
+    "fabric": "f-taupe-v-brv4",
     "pillows": "oyster"
    },
    "x-tuft-supreme-oeqb": {
@@ -2240,7 +2222,7 @@
    },
    "x-office-two-zihe": {
     "frame": "f-furnwood-qjlm",
-    "fabric": "sage",
+    "fabric": "f-olive-8j3w",
     "pillows": "oyster",
     "detail1": "ebony"
    },
@@ -2252,7 +2234,7 @@
    },
    "x-emma-j-shipley-one-9czi": {
     "frame": "walnut",
-    "fabric": "f-emma-j-shipley-one-b9yj",
+    "fabric": "f-purple-suede-56n5",
     "pillows": "oyster",
     "detail1": "f-beige-marble-gggw"
    },
@@ -2297,14 +2279,13 @@
    },
    "x-emma-j-shipley-one-9czi": {
     "fabric": [
-     "oyster",
-     "sage",
      "charcoal",
      "navy",
      "forest",
      "f-lemo-grey-38z3",
      "f-light-brown-suede-3jb6",
-     "f-navy-suede-41x9"
+     "f-navy-suede-41x9",
+     "f-purple-suede-56n5"
     ]
    },
    "x-aira-bench-vsdk": {
@@ -2724,7 +2705,13 @@
    "x-asante-couch-c11i": {
     "frame": false,
     "fabric": true,
-    "pillows": true
+    "pillows": true,
+    "top": false,
+    "body": false,
+    "detail1": false,
+    "handles": false,
+    "legs": false,
+    "detail2": false
    },
    "x-ina-chair-1ycj": {
     "frame": true,
@@ -2737,7 +2724,13 @@
    "x-boucle-chanel-couch-d71j": {
     "frame": false,
     "fabric": true,
-    "pillows": true
+    "pillows": true,
+    "detail1": false,
+    "body": false,
+    "top": false,
+    "handles": false,
+    "legs": false,
+    "detail2": false
    },
    "x-cloud-l-shape-kic4": {
     "frame": false,
@@ -2762,7 +2755,13 @@
    "x-office-one-kxcy": {
     "frame": true,
     "fabric": true,
-    "pillows": false
+    "pillows": false,
+    "detail1": false,
+    "body": false,
+    "top": false,
+    "handles": false,
+    "legs": false,
+    "detail2": false
    },
    "x-tuft-supreme-oeqb": {
     "frame": false,
@@ -2777,7 +2776,13 @@
    "x-office-two-zihe": {
     "frame": true,
     "fabric": true,
-    "pillows": false
+    "pillows": false,
+    "detail1": false,
+    "body": false,
+    "top": false,
+    "handles": false,
+    "legs": false,
+    "detail2": false
    },
    "x-marble-one-erfd": {
     "frame": true,
@@ -3156,11 +3161,6 @@
    "type": "",
    "name": "wood-dining-table.glb"
   },
-  "model:x-cloud-l-shape-kic4": {
-   "path": "models/x-cloud-l-shape-kic4.glb",
-   "type": "",
-   "name": "cloud-couch.glb"
-  },
   "model:x-macre-nopy": {
    "path": "models/x-macre-nopy.glb",
    "type": "",
@@ -3180,16 +3180,6 @@
    "path": "models/x-office-two-zihe.glb",
    "type": "",
    "name": "office-chair-two.glb"
-  },
-  "model:x-tuft-supreme-oeqb": {
-   "path": "models/x-tuft-supreme-oeqb.glb",
-   "type": "",
-   "name": "three-seater-tuft-supreme.glb"
-  },
-  "model:x-vonia-3-seater-0n8h": {
-   "path": "models/x-vonia-3-seater-0n8h.glb",
-   "type": "",
-   "name": "vonia-couch.glb"
   },
   "fabric:f-light-brown-suede-3jb6": {
    "path": "swatches/fabrics/f-light-brown-suede-3jb6.jpe",
@@ -3667,7 +3657,7 @@
    "name": "plum-purple-velvet-solid-upholstery-fabric-luxury-for-pillow-flat-front-view_webp.jpg"
   }
  },
- "version": 1795731876843,
+ "version": 1796766925298,
  "models": {
   "x-molo-occasional-chair-bkmk": "models/x-molo-occasional-chair-bkmk.glb",
   "x-scarlet-custom-couch-svxv": "models/x-scarlet-custom-couch-svxv.glb",
@@ -3675,13 +3665,10 @@
   "x-ina-chair-1ycj": "models/x-ina-chair-1ycj.glb",
   "x-boucle-chanel-couch-d71j": "models/x-boucle-chanel-couch-d71j.glb",
   "x-classic-dining-r8ev": "models/x-classic-dining-r8ev.glb",
-  "x-cloud-l-shape-kic4": "models/x-cloud-l-shape-kic4.glb",
   "x-macre-nopy": "models/x-macre-nopy.glb",
   "x-mulo-occassional-chair-tuln": "models/x-mulo-occassional-chair-tuln.glb",
   "x-office-one-kxcy": "models/x-office-one-kxcy.glb",
   "x-office-two-zihe": "models/x-office-two-zihe.glb",
-  "x-tuft-supreme-oeqb": "models/x-tuft-supreme-oeqb.glb",
-  "x-vonia-3-seater-0n8h": "models/x-vonia-3-seater-0n8h.glb",
   "x-emma-j-shipley-one-9czi": "models/x-emma-j-shipley-one-9czi.glb",
   "x-marble-one-erfd": "models/x-marble-one-erfd.glb",
   "x-aira-bench-vsdk": "models/x-aira-bench-vsdk.glb",
