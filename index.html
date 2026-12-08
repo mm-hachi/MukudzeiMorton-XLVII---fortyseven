@@ -298,6 +298,12 @@
       font-size: clamp(26px, 4vw, 44px);
     }
 
+    #my-cal-inline-30min {
+      width: 100%;
+      height: 700px;
+      overflow: scroll;
+    }
+
     .xlvii-demo-cards,
     .xlvii-pricing-grid {
       display: grid;
@@ -521,12 +527,12 @@
   <header class="bar">
     <h1 class="title">
       <span class="brand-mark"><img src="images/xlvii-mark.png" alt=""></span>
-      XLVII forty seven | Let customers see your products and services in a complete way, remove the friction for online
-      conversions.
+      XLVII forty seven | Confused customers don't buy, we help to remove friction by telling complete 2D and 3D product
+      and service stories.
     </h1>
   </header>
 
-  <!-- âœï¸ TOP-RIGHT TEXT: scrolls, and fades out before it reaches the panes -->
+  <!-- ✏️ TOP-RIGHT TEXT: scrolls, and fades out before it reaches the panes -->
   <section class="copy" id="about" tabindex="0" aria-label="About">
     <p>Interactive 2D and 3D configurators for Shopify, WooCommerce and custom sites, that also show you which options
       lead to a sale.</p>
@@ -534,7 +540,7 @@
     <a class="xlvii-hero-cta" href="#" data-xlvii-book aria-label="Book a consultation">Book a consultation</a>
   </section>
 
-  <!-- âœï¸ BOTTOM-LEFT TEXT: same behaviour. Email goes last so it sits closest to the corner. -->
+  <!-- ✏️ BOTTOM-LEFT TEXT: same behaviour. Email goes last so it sits closest to the corner. -->
   <section class="copy" id="contact" tabindex="0" aria-label="Contact">
     <p>Based in Fourways, Johannesburg. Open to work with everyone, everywhere.</p>
     <p><a href="mailto:business@fortyseven.co.za">business@fortyseven.co.za</a></p>
@@ -640,13 +646,60 @@
     </div>
   </section>
 
+  <section class="xlvii-home-content" id="booking" aria-labelledby="booking-heading">
+    <h2 id="booking-heading">Book a meeting</h2>
+    <div id="my-cal-inline-30min"></div>
+  </section>
+
+  <script type="text/javascript">
+    (function (C, A, L) {
+      let p = function (a, ar) { a.q.push(ar); };
+      let d = C.document;
+      C.Cal = C.Cal || function () {
+        let cal = C.Cal;
+        let ar = arguments;
+        if (!cal.loaded) {
+          cal.ns = {};
+          cal.q = cal.q || [];
+          d.head.appendChild(d.createElement("script")).src = A;
+          cal.loaded = true;
+        }
+        if (ar[0] === L) {
+          const api = function () { p(api, arguments); };
+          const namespace = ar[1];
+          api.q = api.q || [];
+          if (typeof namespace === "string") {
+            cal.ns[namespace] = cal.ns[namespace] || api;
+            p(cal.ns[namespace], ar);
+            p(cal, ["initNamespace", namespace]);
+          } else {
+            p(cal, ar);
+          }
+          return;
+        }
+        p(cal, ar);
+      };
+    })(window, "https://app.cal.com/embed/embed.js", "init");
+    Cal("init", "30min", { origin: "https://app.cal.com" });
+    Cal.config = Cal.config || {};
+    Cal.config.forwardQueryParams = true;
+
+    Cal.ns["30min"]("inline", {
+      elementOrSelector: "#my-cal-inline-30min",
+      config: { layout: "month_view", useSlotsViewOnSmallScreen: "true" },
+      calLink: "forty-seven/30min"
+    });
+
+    Cal.ns["30min"]("ui", { hideEventTypeDetails: false, layout: "month_view" });
+  </script>
+
   <footer class="bar">
     <span>&copy; <span id="yr"></span> Mukudzei Morton / XLVII - forty seven demos. All rights reserved.</span>
   </footer>
 
   <script>
     /* =====================================================================
-       âœï¸ YOUR DEMOS LIVE HERE. One line = one pane.
+       ✏️ YOUR DEMOS LIVE HERE. One line = one pane.
        -  title: shown on hover (and on the placeholder pane)
        -  url:   where the pane links to. Either:
                   "demos/my-demo/index.html"                       (same repo)
@@ -718,7 +771,7 @@
         let t = ((i / N) * SPAN + offset) % SPAN;
         if (t < 0) t += SPAN;
         t -= 0.25;
-        // diagonal path: bottom-right â†’ top-left
+        // diagonal path: bottom-right → top-left
         const x = W * (0.82 - 0.78 * t) - w / 2;
         const y = H * (1.0 - 0.95 * t) - h / 2;
         el.style.transform =

@@ -1,6 +1,6 @@
 window.XLVII_CONFIG = {
   // TODO (owner): fill these in
-  bookingUrl: "",
+  bookingUrl: "https://cal.com/forty-seven/30min",
   whatsappUrl: "https://wa.me/27718899780",
 
   email: "business@fortyseven.co.za",
