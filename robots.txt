@@ -2,3 +2,5 @@ User-agent: *
 Allow: /
 
 Sitemap: https://fortyseven.co.za/sitemap.xml
+
+Disallow: /archive/

@@ -45,14 +45,8 @@
   })();
 
   function formatPrice(key, currency) {
-    if (key === "S5") return "Request a quote";
-    const price = CFG.prices && CFG.prices[key];
-    if (!price) return "";
-    const amount = currency === "ZAR" ? price.ZAR : price.USD;
-    const formatted = currency === "ZAR"
-      ? `R${amount.toLocaleString("en-ZA")}`
-      : `$${amount.toLocaleString("en-US")}`;
-    return `${price.from ? "From " : ""}${formatted}`;
+    if (key) return "Request a quote";
+    return "";
   }
 
   function addStylesheet() {
@@ -78,9 +72,7 @@
     document.querySelectorAll("[data-xlvii-price]").forEach(element => {
       const text = formatPrice(element.dataset.xlviiPrice, currency);
       element.textContent = text;
-      element.title = element.dataset.xlviiPrice === "S5"
-        ? "Request a quote"
-        : "Indicative pricing, subject to confirmation";
+      element.title = "Request a quote";
       element.style.visibility = "visible";
       element.classList.add("xlvii-price");
     });
@@ -220,7 +212,7 @@
         <p class="xlvii-small-print">Pricing is indicative and subject to confirmation once your scope is agreed. Excludes VAT, domain, hosting and third-party licences.</p>
       </div>
       <div class="xlvii-ribbon-right">
-        <span class="xlvii-ribbon-chip" data-xlvii-price="${ribbon.dataset.priceKey || ""}" title="Indicative pricing, subject to confirmation"></span>
+        <span class="xlvii-ribbon-chip" data-xlvii-price="${ribbon.dataset.priceKey || ""}" title="Request a quote"></span>
         <a href="/index.html#pricing">Details</a>
       </div>
     `;

@@ -117,6 +117,7 @@ Add references to them under `"documents"` in `data/site.json`.
    - In the admin panel, choose either the portfolio repository root or the `dekara_designs` project folder.
    - If you choose the repository root, the publisher detects `dekara_designs` and writes the settings and uploaded files there. Review, commit, and push the changes from your terminal.
    - The portfolio workspace's Live Server settings ignore Dekara's published data and asset paths so preparation is not interrupted by reloads. Refresh the local preview after preparation completes.
+   - See [PUBLISHING.md](./PUBLISHING.md) for recovery steps and verification.
 
 ---
 
