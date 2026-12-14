@@ -202,7 +202,7 @@
 
   document.querySelectorAll(".xlvii-ribbon").forEach(ribbon => {
     ribbon.setAttribute("role", "region");
-    ribbon.setAttribute("aria-label", "XLVII portfolio demo");
+    ribbon.setAttribute("aria-label", "XLVII Full - Service Digital Solutions portfolio demo");
     ribbon.innerHTML = `
       <div class="xlvii-ribbon-left">
         <button type="button" class="xlvii-ribbon-toggle" aria-expanded="false" style="all:unset;display:block;cursor:pointer;width:100%">

@@ -75,7 +75,7 @@
         }
       }
     </style>
-    <a href="/" aria-label="Return to the XLVII home page">
+    <a href="/" aria-label="Return to the XLVII Full - Service Digital Solutions home page">
       <img src="/images/xlvii-mark.png" alt="">
       <span>Return home</span>
     </a>
